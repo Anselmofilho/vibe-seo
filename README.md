@@ -22,7 +22,7 @@ Built entirely via "vibe coding" with Claude Code.
 
 ```bash
 # Clone the repo
-git clone https://github.com/Anselmofilho/vibe-seo.git
+git clone https://github.com/dom-anselmo/vibe-seo.git
 cd vibe-seo
 
 # Install dependencies

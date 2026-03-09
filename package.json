@@ -16,7 +16,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Anselmofilho/vibe-seo.git"
+    "url": "https://github.com/dom-anselmo/vibe-seo.git"
   },
   "scripts": {
     "dev": "astro dev",
