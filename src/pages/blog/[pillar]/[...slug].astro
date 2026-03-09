@@ -1,0 +1,42 @@
+---
+import { getCollection } from 'astro:content';
+import PostLayout from '../../../layouts/PostLayout.astro';
+import { pillars } from '../../../data/pillars';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+
+  // Only generate hierarchical URLs for posts that are NOT legacy
+  // and have a pillar defined and are NOT pillar pages themselves
+  const hierarchicalPosts = posts.filter(
+    post => post.data.pillar && !post.data.legacyUrl && !post.data.isPillar
+  );
+
+  return hierarchicalPosts.map((post) => ({
+    params: {
+      pillar: post.data.pillar,
+      slug: post.slug,
+    },
+    props: { post, allPosts: posts },
+  }));
+}
+
+const { post, allPosts } = Astro.props;
+const { Content } = await post.render();
+---
+
+<PostLayout
+  title={post.data.title}
+  description={post.data.description}
+  pubDate={post.data.pubDate}
+  updatedDate={post.data.updatedDate}
+  category={post.data.category}
+  image={post.data.image}
+  readTime={post.data.readTime}
+  slug={post.slug}
+  body={post.body}
+  allPosts={allPosts}
+  pillar={post.data.pillar}
+>
+  <Content />
+</PostLayout>

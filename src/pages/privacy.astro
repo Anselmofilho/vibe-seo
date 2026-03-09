@@ -1,0 +1,294 @@
+---
+import '../styles/global.css';
+import BaseLayout from '../components/layout/BaseLayout.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import { brand, urls, contact } from '../config/site.config';
+
+const seo = {
+  title: `Privacy Policy | ${brand.name}`,
+  description: `Privacy Policy and data protection practices for ${brand.name}. Learn how we collect, use, and protect your information.`,
+  ogImage: "/og-image.png",
+};
+
+const lastUpdated = "January 15, 2025";
+---
+
+<BaseLayout title={seo.title} description={seo.description} ogImage={seo.ogImage}>
+  <Header />
+
+  <main class="pt-32 pb-20 bg-gradient-to-b from-neutral-50 to-white min-h-screen">
+    <article class="container mx-auto px-4">
+      <div class="max-w-4xl mx-auto">
+        <!-- Page Header -->
+        <header class="text-center mb-12 animate-fade-in-up">
+          <div class="inline-flex items-center px-4 py-2 rounded-full bg-primary-100 text-primary-700 text-sm font-medium mb-6">
+            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+            Transparency & Security
+          </div>
+
+          <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-neutral-900 mb-6">
+            Privacy <span class="text-primary-600">Policy</span>
+          </h1>
+
+          <p class="text-lg text-neutral-600 max-w-2xl mx-auto">
+            Last updated: {lastUpdated}
+          </p>
+        </header>
+
+        <!-- Content -->
+        <div class="prose prose-lg max-w-none">
+          <div class="bg-white rounded-2xl shadow-xl p-8 md:p-12 space-y-8">
+
+            <!-- Introduction -->
+            <section>
+              <h2 class="text-2xl font-bold text-neutral-900 mb-4">1. Introduction</h2>
+              <p class="text-neutral-600 leading-relaxed">
+                {brand.name} ("we", "our", or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect,
+                use, share, and protect your personal information when you visit our website
+                <strong>{urls.site}</strong> ("Site").
+              </p>
+              <p class="text-neutral-600 leading-relaxed mt-4">
+                By using our Site, you agree to the collection and use of information in accordance with this policy.
+                <!-- CUSTOMIZE: Add your applicable privacy law reference here (e.g., GDPR, CCPA) -->
+              </p>
+            </section>
+
+            <!-- Information We Collect -->
+            <section>
+              <h2 class="text-2xl font-bold text-neutral-900 mb-4">2. Information We Collect</h2>
+
+              <h3 class="text-xl font-semibold text-neutral-800 mb-3">2.1 Information You Provide Voluntarily</h3>
+              <p class="text-neutral-600 leading-relaxed mb-3">
+                We may collect the following information when you provide it voluntarily:
+              </p>
+              <ul class="list-disc list-inside space-y-2 text-neutral-600 ml-4">
+                <li>Full name</li>
+                <li>Email address</li>
+                <li>Phone number</li>
+                <li>Company name</li>
+                <li>Job title/Role</li>
+                <li>Messages sent through the contact form</li>
+                <li>Information provided when subscribing to email communications</li>
+              </ul>
+
+              <h3 class="text-xl font-semibold text-neutral-800 mb-3 mt-6">2.2 Information Collected Automatically</h3>
+              <p class="text-neutral-600 leading-relaxed mb-3">
+                When you visit our Site, we may automatically collect:
+              </p>
+              <ul class="list-disc list-inside space-y-2 text-neutral-600 ml-4">
+                <li>IP address</li>
+                <li>Browser type and version</li>
+                <li>Operating system</li>
+                <li>Pages visited and time spent</li>
+                <li>Date and time of access</li>
+                <li>Referral source (where you came from)</li>
+                <li>Approximate geographic location</li>
+              </ul>
+            </section>
+
+            <!-- How We Use Your Information -->
+            <section>
+              <h2 class="text-2xl font-bold text-neutral-900 mb-4">3. How We Use Your Information</h2>
+              <p class="text-neutral-600 leading-relaxed mb-3">
+                We use the collected information to:
+              </p>
+              <ul class="list-disc list-inside space-y-2 text-neutral-600 ml-4">
+                <li>Respond to your questions and contact requests</li>
+                <li>Send communications and educational content</li>
+                <li>Improve the browsing experience on the Site</li>
+                <li>Analyze performance and optimize our content</li>
+                <li>Provide requested consulting and services</li>
+                <li>Comply with legal and regulatory obligations</li>
+                <li>Protect against fraud and malicious activities</li>
+              </ul>
+            </section>
+
+            <!-- Sharing of Information -->
+            <section>
+              <h2 class="text-2xl font-bold text-neutral-900 mb-4">4. Sharing of Information</h2>
+              <p class="text-neutral-600 leading-relaxed mb-3">
+                We do not sell, rent, or share your personal information with third parties, except:
+              </p>
+              <ul class="list-disc list-inside space-y-2 text-neutral-600 ml-4">
+                <li>With essential service providers (hosting, email, analytics)</li>
+                <li>When required by law or court order</li>
+                <li>To protect our rights, property, or safety</li>
+                <li>With your explicit consent</li>
+              </ul>
+            </section>
+
+            <!-- Cookies -->
+            <section>
+              <h2 class="text-2xl font-bold text-neutral-900 mb-4">5. Cookies and Similar Technologies</h2>
+              <p class="text-neutral-600 leading-relaxed mb-4">
+                We use cookies and similar technologies to improve your experience on our Site.
+                Cookies are small text files stored on your device that help us:
+              </p>
+              <ul class="list-disc list-inside space-y-2 text-neutral-600 ml-4">
+                <li>Remember your preferences</li>
+                <li>Understand how you use our Site</li>
+                <li>Personalize relevant content</li>
+                <li>Analyze Site traffic and performance</li>
+              </ul>
+              <p class="text-neutral-600 leading-relaxed mt-4">
+                You can configure your browser to refuse cookies, but this may affect some Site functionality.
+              </p>
+            </section>
+
+            <!-- Data Security -->
+            <section>
+              <h2 class="text-2xl font-bold text-neutral-900 mb-4">6. Data Security</h2>
+              <p class="text-neutral-600 leading-relaxed">
+                We implement appropriate technical and organizational measures to protect your personal information
+                against unauthorized access, alteration, disclosure, or destruction. This includes:
+              </p>
+              <ul class="list-disc list-inside space-y-2 text-neutral-600 ml-4 mt-3">
+                <li>SSL/TLS encryption for data transmission</li>
+                <li>Restricted access to personal data</li>
+                <li>Regular security monitoring</li>
+                <li>Regular and secure backups</li>
+              </ul>
+            </section>
+
+            <!-- Data Retention -->
+            <section>
+              <h2 class="text-2xl font-bold text-neutral-900 mb-4">7. Data Retention</h2>
+              <p class="text-neutral-600 leading-relaxed">
+                We retain your personal information only for as long as necessary to fulfill the purposes
+                described in this policy, unless a longer retention period is required or
+                permitted by law.
+              </p>
+            </section>
+
+            <!-- Your Rights -->
+            <section>
+              <h2 class="text-2xl font-bold text-neutral-900 mb-4">8. Your Rights</h2>
+              <p class="text-neutral-600 leading-relaxed mb-3">
+                You have the following rights regarding your personal data:
+              </p>
+              <ul class="list-disc list-inside space-y-2 text-neutral-600 ml-4">
+                <li><strong>Access:</strong> Request access to the personal data we hold about you</li>
+                <li><strong>Correction:</strong> Request correction of incomplete or inaccurate data</li>
+                <li><strong>Deletion:</strong> Request deletion of your personal data</li>
+                <li><strong>Portability:</strong> Request transfer of your data to another provider</li>
+                <li><strong>Withdrawal of Consent:</strong> Withdraw your consent at any time</li>
+                <li><strong>Objection:</strong> Object to the processing of your data</li>
+              </ul>
+              <p class="text-neutral-600 leading-relaxed mt-4">
+                To exercise any of these rights, contact us at
+                <a href={`mailto:${contact.email}`} class="text-primary-600 hover:text-primary-700 underline">{contact.email}</a>.
+              </p>
+            </section>
+
+            <!-- Children -->
+            <section>
+              <h2 class="text-2xl font-bold text-neutral-900 mb-4">9. Children's Privacy</h2>
+              <p class="text-neutral-600 leading-relaxed">
+                Our Site is not directed at children under 18. We do not knowingly collect
+                personal information from minors. If you are a parent or guardian and believe your
+                child has provided personal information, please contact us so we can
+                remove that information.
+              </p>
+            </section>
+
+            <!-- External Links -->
+            <section>
+              <h2 class="text-2xl font-bold text-neutral-900 mb-4">10. Links to External Sites</h2>
+              <p class="text-neutral-600 leading-relaxed">
+                Our Site may contain links to third-party websites. We are not responsible for the
+                privacy practices of those sites. We recommend that you read the privacy policies
+                of each site you visit.
+              </p>
+            </section>
+
+            <!-- Changes -->
+            <section>
+              <h2 class="text-2xl font-bold text-neutral-900 mb-4">11. Changes to This Policy</h2>
+              <p class="text-neutral-600 leading-relaxed">
+                We may update this Privacy Policy periodically. We will notify you
+                of significant changes by posting the new policy on this page and updating
+                the "Last updated" date. We recommend that you review this policy
+                periodically to stay informed.
+              </p>
+            </section>
+
+            <!-- Consent -->
+            <section>
+              <h2 class="text-2xl font-bold text-neutral-900 mb-4">12. Consent</h2>
+              <p class="text-neutral-600 leading-relaxed">
+                By using our Site, you consent to our Privacy Policy and agree to
+                its terms. If you do not agree with the terms of this policy, please do not use
+                our Site.
+              </p>
+            </section>
+
+            <!-- Contact -->
+            <section>
+              <h2 class="text-2xl font-bold text-neutral-900 mb-4">13. Contact</h2>
+              <p class="text-neutral-600 leading-relaxed mb-4">
+                If you have questions about this Privacy Policy or about how we handle
+                your personal data, please contact us:
+              </p>
+              <div class="bg-neutral-50 rounded-lg p-6 space-y-3">
+                <div class="flex items-start gap-3">
+                  <svg class="w-5 h-5 text-primary-600 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                  </svg>
+                  <div>
+                    <p class="font-semibold text-neutral-900">Data Controller:</p>
+                    <p class="text-neutral-600">{brand.name}</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <svg class="w-5 h-5 text-primary-600 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                  <div>
+                    <p class="font-semibold text-neutral-900">Email:</p>
+                    <a href={`mailto:${contact.email}`} class="text-primary-600 hover:text-primary-700 underline">
+                      {contact.email}
+                    </a>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <svg class="w-5 h-5 text-primary-600 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+                  </svg>
+                  <div>
+                    <p class="font-semibold text-neutral-900">Website:</p>
+                    <a href={urls.site} class="text-primary-600 hover:text-primary-700 underline">
+                      {urls.site}
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.6s ease-out forwards;
+  }
+</style>

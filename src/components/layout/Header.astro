@@ -1,0 +1,199 @@
+---
+import { brand, urls, navigation } from '../../config/site.config';
+
+// Props: variant = "dark" (pages with dark hero) or "light" (pages with white background)
+// currentPage: indicates which page is active to highlight in the menu
+interface Props {
+  variant?: "dark" | "light";
+  currentPage?: string;
+}
+
+const { variant = "dark", currentPage } = Astro.props;
+
+// Initial classes based on variant
+const navInitialClasses = variant === "light"
+  ? "bg-neutral-50/90 border-neutral-200/50 shadow-sm"
+  : "bg-transparent border-white/10";
+
+const linkInitialClasses = variant === "light"
+  ? "text-neutral-600 hover:text-primary-600"
+  : "text-white hover:text-accent-500";
+---
+
+<header id="main-header" class="fixed top-0 w-full z-50 pt-4 transition-all duration-500" data-variant={variant}>
+  <div class="container mx-auto px-4">
+    <nav id="nav-bar" class:list={["flex items-center justify-between px-6 py-1 backdrop-blur-sm rounded-full transition-all duration-500", navInitialClasses]}>
+      <!-- Logo and Menu (left side) -->
+      <div class="flex items-center gap-12">
+        <!-- Logo -->
+        <a href="/" class="flex items-center group" aria-label={`${brand.name} - Home`}>
+          <img
+            src={urls.logo}
+            alt={brand.name}
+            width="160"
+            height="80"
+            class="h-14 md:h-16 lg:h-20 w-auto transition-transform duration-300 group-hover:scale-105"
+          />
+        </a>
+
+        <!-- Menu -->
+        <div class="hidden md:flex items-center gap-8">
+          {navigation.menu.map((item) => (
+            <a
+              href={item.href}
+              class:list={[
+                "nav-link text-base font-medium transition-colors",
+                linkInitialClasses,
+                currentPage === item.label.toLowerCase() && "!text-primary-600 !font-bold"
+              ]}
+            >
+              {item.label}
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- Actions (right side) -->
+      <div class="flex items-center gap-4">
+        <a href={navigation.cta.href} class="hidden md:inline-flex px-6 py-3 text-base font-bold text-neutral-900 bg-accent-500 rounded-full hover:bg-accent-400 hover:shadow-md hover:shadow-accent-500/25 transition-all duration-300" onclick="trackCTA('cta', 'header')">
+          {navigation.cta.label}
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobile-menu-button"
+          class="md:hidden p-2 text-neutral-600 hover:text-primary-600 transition-colors duration-300"
+          aria-label="Menu"
+        >
+          <svg class="w-6 h-6" id="menu-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg class="w-6 h-6 hidden" id="close-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- Mobile Menu Overlay -->
+<div
+  id="mobile-menu"
+  class="fixed inset-0 bg-white transform translate-x-full transition-transform duration-300 ease-out md:hidden z-40 pt-20"
+>
+  <div class="flex flex-col h-full px-6 py-8">
+    <ul class="flex flex-col gap-4">
+      <li>
+        <a href="/" class="text-lg font-medium text-neutral-700 hover:text-primary-600 transition-colors duration-300 block py-2">
+          Home
+        </a>
+      </li>
+      {navigation.menu.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            class:list={[
+              "text-lg font-medium hover:text-primary-600 transition-colors duration-300 block py-2",
+              currentPage === item.label.toLowerCase() ? "text-primary-600 font-bold" : "text-neutral-700"
+            ]}
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="mt-8 flex flex-col gap-4">
+      <a
+        href={navigation.cta.href}
+        class="bg-accent-500 text-primary-900 px-6 py-3 rounded-full font-semibold text-center hover:bg-accent-400 transition-colors duration-300"
+        onclick="trackCTA('cta', 'header_mobile')"
+      >
+        {navigation.cta.label}
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Header scroll behavior
+  const header = document.getElementById('main-header');
+  const navBar = document.getElementById('nav-bar');
+  const variant = header?.dataset.variant || 'dark';
+
+  function updateHeaderStyle() {
+    // For light variant, always keep the light styles (no scroll behavior needed)
+    if (variant === 'light') return;
+
+    const scrollY = window.scrollY;
+
+    if (scrollY > 100) {
+      // Scrolled state
+      navBar?.classList.remove('bg-transparent', 'border-white/10');
+      navBar?.classList.add('bg-neutral-50/90', 'border-neutral-200/50', 'shadow-sm');
+
+      // Update text colors for scrolled state
+      const links = navBar?.querySelectorAll('.nav-link');
+      links?.forEach(link => {
+        link.classList.remove('text-white', 'hover:text-accent-500');
+        link.classList.add('text-neutral-600', 'hover:text-primary-600');
+      });
+    } else {
+      // Top of page state (dark hero)
+      navBar?.classList.remove('bg-neutral-50/90', 'border-neutral-200/50', 'shadow-sm');
+      navBar?.classList.add('bg-transparent', 'border-white/10');
+
+      // Update text colors for transparent state
+      const links = navBar?.querySelectorAll('.nav-link');
+      links?.forEach(link => {
+        link.classList.remove('text-neutral-600', 'hover:text-primary-600');
+        link.classList.add('text-white', 'hover:text-accent-500');
+      });
+    }
+  }
+
+  // Initial state (only for dark variant)
+  if (variant === 'dark') {
+    updateHeaderStyle();
+    window.addEventListener('scroll', updateHeaderStyle);
+  }
+
+  // Mobile menu toggle
+  const mobileMenuButton = document.getElementById('mobile-menu-button');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const menuIcon = document.getElementById('menu-icon');
+  const closeIcon = document.getElementById('close-icon');
+  let isMenuOpen = false;
+
+  mobileMenuButton?.addEventListener('click', () => {
+    isMenuOpen = !isMenuOpen;
+
+    if (isMenuOpen) {
+      mobileMenu?.classList.remove('translate-x-full');
+      mobileMenu?.classList.add('translate-x-0');
+      menuIcon?.classList.add('hidden');
+      closeIcon?.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    } else {
+      mobileMenu?.classList.remove('translate-x-0');
+      mobileMenu?.classList.add('translate-x-full');
+      menuIcon?.classList.remove('hidden');
+      closeIcon?.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+  });
+
+  // Close menu on link click
+  const mobileLinks = mobileMenu?.querySelectorAll('a');
+  mobileLinks?.forEach(link => {
+    link.addEventListener('click', () => {
+      isMenuOpen = false;
+      mobileMenu?.classList.remove('translate-x-0');
+      mobileMenu?.classList.add('translate-x-full');
+      menuIcon?.classList.remove('hidden');
+      closeIcon?.classList.add('hidden');
+      document.body.style.overflow = '';
+    });
+  });
+</script>

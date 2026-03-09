@@ -1,0 +1,40 @@
+# build output
+dist/
+# generated types
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# environment variables
+.env
+.env.production
+
+# macOS
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+
+# Local Netlify folder
+.netlify
+
+# MCP configuration (may contain tokens)
+mcp.json
+.mcp.json
+
+# SEO Research (local only)
+seo-research/
+
+# Obsidian workspace (changes every session)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.trash/

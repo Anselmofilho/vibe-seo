@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import PostLayout from '../../layouts/PostLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+
+  // Generate flat URLs for:
+  // 1. Posts with legacyUrl: true (existing 40 posts)
+  // 2. Posts without a pillar defined
+  // 3. Pillar pages themselves (isPillar: true) are handled by [pillar]/index.astro
+  const flatPosts = posts.filter(
+    post => post.data.legacyUrl || !post.data.pillar
+  );
+
+  return flatPosts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post, allPosts: posts },
+  }));
+}
+
+const { post, allPosts } = Astro.props;
+const { Content } = await post.render();
+---
+
+<PostLayout
+  title={post.data.title}
+  description={post.data.description}
+  pubDate={post.data.pubDate}
+  updatedDate={post.data.updatedDate}
+  category={post.data.category}
+  image={post.data.image}
+  readTime={post.data.readTime}
+  slug={post.slug}
+  body={post.body}
+  allPosts={allPosts}
+  pillar={post.data.pillar}
+>
+  <Content />
+</PostLayout>

@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import PillarLayout from '../../../layouts/PillarLayout.astro';
+import { pillars } from '../../../data/pillars';
+
+export async function getStaticPaths() {
+  const allPosts = await getCollection('blog', ({ data }) => !data.draft);
+
+  return pillars.map((pillar) => {
+    const pillarPosts = allPosts.filter(post => post.data.pillar === pillar.id);
+    return {
+      params: { pillar: pillar.slug },
+      props: { pillar, posts: pillarPosts },
+    };
+  });
+}
+
+const { pillar, posts } = Astro.props;
+---
+
+<PillarLayout pillar={pillar} posts={posts} />

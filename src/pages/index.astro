@@ -1,0 +1,53 @@
+---
+import '../styles/global.css';
+import BaseLayout from '../components/layout/BaseLayout.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import HeroStoryBrand from '../components/HeroStoryBrand.astro';
+import EmpathySection from '../components/EmpathySection.astro';
+import PlanSection from '../components/PlanSection.astro';
+import ServicesSection from '../components/ServicesSection.astro';
+import AuthoritySection from '../components/AuthoritySection.astro';
+import FailureSection from '../components/FailureSection.astro';
+import SuccessSection from '../components/SuccessSection.astro';
+import StrategicArticlesSection from '../components/StrategicArticlesSection.astro';
+import { seo as seoConfig } from '../config/site.config';
+
+const seo = {
+  title: seoConfig.defaultTitle,
+  description: seoConfig.defaultDescription,
+  ogImage: "/og-image.png",
+};
+---
+
+<BaseLayout title={seo.title} description={seo.description} ogImage={seo.ogImage}>
+  <Header />
+
+  <main>
+    <!-- 1. Hero: Clear offer + CTAs -->
+    <HeroStoryBrand />
+
+    <!-- 2. Empathy: The customer's problem -->
+    <EmpathySection />
+
+    <!-- 3. The Plan: 3 simple steps -->
+    <PlanSection />
+
+    <!-- 4. Services: What we offer -->
+    <ServicesSection />
+
+    <!-- 5. Authority: Social proof + credentials -->
+    <AuthoritySection />
+
+    <!-- 5.5. Strategic Articles: Knowledge that protects -->
+    <StrategicArticlesSection />
+
+    <!-- 6. Failure: What's at stake -->
+    <FailureSection />
+
+    <!-- 7. Success: Vision of the future + Lead Magnet + Final CTA -->
+    <SuccessSection />
+  </main>
+
+  <Footer />
+</BaseLayout>

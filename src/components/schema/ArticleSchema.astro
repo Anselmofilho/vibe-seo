@@ -1,0 +1,50 @@
+---
+import { brand, urls } from '../../config/site.config';
+
+export interface Props {
+  title: string;
+  description: string;
+  pubDate: Date;
+  updatedDate?: Date;
+  image?: { url: string; alt: string };
+  slug: string;
+}
+
+const { title, description, pubDate, updatedDate, image, slug } = Astro.props;
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": title,
+  "description": description,
+  "datePublished": pubDate.toISOString(),
+  ...(updatedDate && { "dateModified": updatedDate.toISOString() }),
+  ...(image && {
+    "image": {
+      "@type": "ImageObject",
+      "url": image.url,
+    },
+  }),
+  "url": `${urls.site}/blog/${slug}`,
+  "author": {
+    "@type": "Organization",
+    "name": brand.name,
+    "url": urls.site,
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": brand.name,
+    "url": urls.site,
+    "logo": {
+      "@type": "ImageObject",
+      "url": `${urls.site}${urls.ogImage}`,
+    },
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `${urls.site}/blog/${slug}`,
+  },
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

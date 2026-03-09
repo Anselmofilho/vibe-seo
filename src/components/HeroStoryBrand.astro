@@ -1,0 +1,149 @@
+---
+import { brand, navigation } from '../config/site.config';
+
+// Feature flag: set to true when the free guide is ready
+const showLeadMagnet = false;
+---
+
+<section class="relative min-h-[90vh] md:min-h-screen flex items-center overflow-hidden">
+  <!-- Background Image -->
+  <div class="absolute inset-0">
+    <!-- CUSTOMIZE: Replace hero-substation.jpg with your own hero image -->
+    <img
+      src="/hero-substation.jpg"
+      alt="Hero background"
+      class="w-full h-full object-cover"
+      width="1920"
+      height="1080"
+      fetchpriority="high"
+      decoding="async"
+    />
+    <!-- Overlay gradients -->
+    <div class="absolute inset-0 bg-gradient-to-r from-primary-900/95 via-primary-900/80 to-primary-900/60"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-primary-900/50 via-transparent to-primary-900/30"></div>
+  </div>
+
+  <!-- Content -->
+  <div class="container mx-auto px-4 relative z-10 py-20 md:py-32">
+    <div class="max-w-3xl">
+      <!-- CUSTOMIZE: Replace this badge text with your own credibility statement -->
+      <div class="inline-flex items-center px-4 py-2 bg-accent-500/20 border border-accent-500/30 rounded-full text-accent-500 text-sm font-medium mb-4 md:mb-6 animate-fade-in">
+        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        </svg>
+        Trusted by industry professionals
+      </div>
+
+      <!-- CUSTOMIZE: Replace headline with your main value proposition -->
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight animate-fade-in-up">
+        {brand.tagline}
+      </h1>
+
+      <!-- CUSTOMIZE: Replace subheadline with your problem + solution statement -->
+      <p class="text-lg md:text-2xl text-white/80 mb-6 md:mb-8 leading-relaxed animate-fade-in-up stagger-1">
+        Professional solutions you can trust. Clear deliverables, transparent pricing, and proven results.
+      </p>
+
+      <!-- CUSTOMIZE: Replace these value props with your key differentiators -->
+      <div class="hidden md:flex flex-wrap gap-6 mb-10 animate-fade-in-up stagger-2">
+        <div class="flex items-center text-white/70">
+          <svg class="w-5 h-5 text-accent-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg>
+          Industry Compliant
+        </div>
+        <div class="flex items-center text-white/70">
+          <svg class="w-5 h-5 text-accent-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg>
+          Certified Professionals
+        </div>
+        <div class="flex items-center text-white/70">
+          <svg class="w-5 h-5 text-accent-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg>
+          Detailed Reporting
+        </div>
+      </div>
+
+      <!-- CTAs -->
+      <div class="flex flex-col sm:flex-row gap-4 animate-fade-in-up stagger-3">
+        <!-- Primary CTA (Direct) -->
+        <a
+          href={navigation.cta.href}
+          class="inline-flex items-center justify-center px-8 py-4 bg-accent-500 text-primary-900 font-bold rounded-lg hover:bg-accent-400 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-accent-500/25 group"
+          onclick="trackCTA('cta', 'hero')"
+        >
+          {navigation.cta.label}
+          <svg class="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
+        </a>
+
+        <!-- Secondary CTA (Transitional) - Hidden until guide is ready -->
+        {showLeadMagnet && (
+        <a
+          href="#lead-magnet"
+          class="inline-flex items-center justify-center px-8 py-4 bg-white/10 text-white font-semibold rounded-lg border border-white/20 hover:bg-white/20 transition-all duration-300 hover:-translate-y-1 group"
+          onclick="trackCTA('lead_magnet', 'hero')"
+        >
+          <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <!-- CUSTOMIZE: Replace with your lead magnet CTA text -->
+          Download Free Checklist
+        </a>
+        )}
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll Indicator (hidden on mobile) -->
+  <div class="hidden md:block absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce-slow">
+    <a href="#problem" class="flex flex-col items-center text-white/70 hover:text-white transition-colors" aria-label="Scroll to learn more about our services">
+      <span class="text-sm mb-2">Learn more</span>
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+      </svg>
+    </a>
+  </div>
+</section>
+
+<style>
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes bounce-slow {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(10px); }
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.8s ease-out forwards;
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.8s ease-out forwards;
+  }
+
+  .animate-bounce-slow {
+    animation: bounce-slow 2s ease-in-out infinite;
+  }
+
+  .stagger-1 { animation-delay: 0.1s; opacity: 0; }
+  .stagger-2 { animation-delay: 0.2s; opacity: 0; }
+  .stagger-3 { animation-delay: 0.3s; opacity: 0; }
+</style>

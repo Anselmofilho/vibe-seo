@@ -1,0 +1,29 @@
+---
+import { extractFAQ } from '../../utils/extractFAQ';
+
+export interface Props {
+  body: string;
+}
+
+const { body } = Astro.props;
+const faqItems = extractFAQ(body);
+
+const schema = faqItems.length > 0
+  ? {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": faqItems.map((item) => ({
+        "@type": "Question",
+        "name": item.question,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": item.answer,
+        },
+      })),
+    }
+  : null;
+---
+
+{schema && (
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+)}

@@ -1,0 +1,110 @@
+---
+// TableOfContents.astro - Sumário automático gerado via JavaScript client-side
+// Esta abordagem funciona independente de como o conteúdo é gerado (Markdown ou HTML inline)
+---
+
+<nav id="toc-container" class="hidden bg-neutral-50 rounded-xl p-6 mb-10 animate-on-scroll">
+  <div class="flex items-center gap-2 mb-4">
+    <svg class="w-5 h-5 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/>
+    </svg>
+    <h2 class="text-lg font-bold text-neutral-900">Neste artigo</h2>
+  </div>
+  <ul id="toc-list" class="space-y-2"></ul>
+</nav>
+
+<script>
+  // Função para gerar slug a partir do texto
+  function generateSlug(text: string): string {
+    return text
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '') // Remove acentos
+      .replace(/[^a-z0-9\s-]/g, '') // Remove caracteres especiais
+      .trim()
+      .replace(/\s+/g, '-') // Substitui espaços por hífens
+      .replace(/-+/g, '-'); // Remove hífens duplicados
+  }
+
+  // Função para extrair texto limpo do heading (remove tags HTML internas)
+  function getCleanText(element: Element): string {
+    return element.textContent?.trim() || '';
+  }
+
+  // Função principal que inicializa o TOC
+  function initTOC(): void {
+    const tocContainer = document.getElementById('toc-container');
+    const tocList = document.getElementById('toc-list');
+
+    if (!tocContainer || !tocList) return;
+
+    // Encontra o container .prose onde está o conteúdo do artigo
+    const proseContainer = document.querySelector('.prose');
+    if (!proseContainer) return;
+
+    // Seleciona todos os h2 e h3 dentro do prose
+    const headings = proseContainer.querySelectorAll('h2, h3');
+
+    if (headings.length === 0) return;
+
+    // Contador para garantir slugs únicos
+    const slugCounts: Record<string, number> = {};
+
+    headings.forEach((heading) => {
+      const text = getCleanText(heading);
+      if (!text) return;
+
+      // Gera o slug base
+      let slug = generateSlug(text);
+
+      // Garante unicidade do slug
+      if (slugCounts[slug]) {
+        slugCounts[slug]++;
+        slug = `${slug}-${slugCounts[slug]}`;
+      } else {
+        slugCounts[slug] = 1;
+      }
+
+      // Adiciona o id ao heading no DOM
+      heading.setAttribute('id', slug);
+
+      // Cria o item da lista
+      const li = document.createElement('li');
+      const isH3 = heading.tagName.toLowerCase() === 'h3';
+
+      if (isH3) {
+        li.className = 'ml-4';
+      }
+
+      const a = document.createElement('a');
+      a.href = `#${slug}`;
+      a.className = `block py-1 text-neutral-600 hover:text-primary-600 transition-colors ${isH3 ? 'text-sm' : 'font-medium'}`;
+
+      if (isH3) {
+        const span = document.createElement('span');
+        span.className = 'text-neutral-300 mr-1';
+        span.textContent = '—';
+        a.appendChild(span);
+      }
+
+      a.appendChild(document.createTextNode(text));
+      li.appendChild(a);
+      tocList.appendChild(li);
+    });
+
+    // Mostra o container se houver items
+    if (tocList.children.length > 0) {
+      tocContainer.classList.remove('hidden');
+    }
+  }
+
+  // Executa quando o DOM estiver pronto
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initTOC);
+  } else {
+    initTOC();
+  }
+
+  // Para navegação no Astro (View Transitions)
+  document.addEventListener('astro:page-load', initTOC);
+</script>

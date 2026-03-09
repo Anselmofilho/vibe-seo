@@ -1,0 +1,170 @@
+---
+---
+
+<section id="hero-fullscreen" class="relative h-screen w-full overflow-hidden">
+  <!-- Background Image with Parallax -->
+  <div 
+    id="hero-bg"
+    class="absolute inset-0 w-full h-full transition-transform duration-1000 ease-out"
+  >
+    <!-- Image with filters -->
+    <img 
+      src="/hero-substation.jpg"
+      alt="Subestação elétrica industrial" 
+      class="w-full h-full object-cover brightness-[0.65] contrast-[1.1] saturate-[0.8]"
+    />
+    
+    <!-- Blue tint overlay -->
+    <div class="absolute inset-0 bg-primary-900/20"></div>
+    
+    <!-- Gradient overlays for better text readability -->
+    <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-black/10 to-black/70"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-black/50 via-transparent to-transparent"></div>
+    
+    <!-- Subtle vignette effect -->
+    <div class="absolute inset-0 vignette"></div>
+  </div>
+
+  <!-- Content Container -->
+  <div class="relative h-full flex items-end justify-between p-8 md:p-12 lg:p-16">
+    <!-- Headline (bottom left) -->
+    <div id="hero-headline" class="max-w-2xl opacity-0 animate-fade-in-up">
+<h1 class="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white mb-4">
+        <span class="block">Engenharia Elétrica</span>
+        <span class="block text-accent-500">Simplificada</span>
+      </h1>
+      <p class="text-lg md:text-xl text-white/90 max-w-xl">
+        Transformando complexidade técnica em soluções práticas para subestações industriais.
+      </p>
+    </div>
+
+    <!-- Scroll Indicator (bottom right) -->
+    <div id="scroll-indicator" class="hidden md:flex flex-col items-center gap-2 opacity-0 animate-fade-in">
+      <span class="text-white/70 text-sm uppercase tracking-wider rotate-90 origin-center mb-8">Scroll</span>
+      <div class="relative">
+        <div class="w-[2px] h-20 bg-white/20"></div>
+        <div class="absolute top-0 w-[2px] h-8 bg-white animate-scroll-line"></div>
+      </div>
+      <svg class="w-6 h-6 text-white animate-bounce-slow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+      </svg>
+    </div>
+  </div>
+
+</section>
+
+
+<style>
+  .vignette {
+    background: radial-gradient(ellipse at center, transparent 0%, transparent 40%, rgba(0,0,0,0.4) 100%);
+  }
+  
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes scroll-line {
+    0% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    50% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(48px);
+      opacity: 0;
+    }
+  }
+
+  @keyframes bounce-slow {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(8px);
+    }
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 1.2s ease-out 0.5s forwards;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 1.2s ease-out 1s forwards;
+  }
+
+  .animate-scroll-line {
+    animation: scroll-line 2s ease-in-out infinite;
+  }
+
+  .animate-bounce-slow {
+    animation: bounce-slow 2s ease-in-out infinite;
+  }
+</style>
+
+<script>
+  // Scroll animations
+  const heroBg = document.getElementById('hero-bg');
+  const heroSection = document.getElementById('hero-fullscreen');
+  const scrollIndicator = document.getElementById('scroll-indicator');
+  
+  let lastScrollY = 0;
+  let ticking = false;
+
+  function updateScrollAnimations() {
+    const scrollY = window.scrollY;
+    const heroHeight = heroSection?.offsetHeight || 0;
+    const scrollProgress = Math.min(scrollY / heroHeight, 1);
+    
+    // Parallax effect on background
+    if (heroBg) {
+      heroBg.style.transform = `translateY(${scrollY * 0.5}px) scale(${1 + scrollProgress * 0.1})`;
+      heroBg.style.opacity = `${1 - scrollProgress * 0.3}`;
+    }
+    
+    // Hide scroll indicator after scrolling
+    if (scrollIndicator && scrollY > 100) {
+      scrollIndicator.style.opacity = '0';
+    } else if (scrollIndicator && scrollY <= 100) {
+      scrollIndicator.style.opacity = '1';
+    }
+    
+    lastScrollY = scrollY;
+    ticking = false;
+  }
+
+  function requestTick() {
+    if (!ticking) {
+      window.requestAnimationFrame(updateScrollAnimations);
+      ticking = true;
+    }
+  }
+
+  // Listen to scroll events
+  window.addEventListener('scroll', requestTick);
+  
+  // Smooth scroll on arrow click
+  scrollIndicator?.addEventListener('click', () => {
+    window.scrollTo({
+      top: heroSection?.offsetHeight || 0,
+      behavior: 'smooth'
+    });
+  });
+</script>

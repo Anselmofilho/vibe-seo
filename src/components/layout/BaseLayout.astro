@@ -1,0 +1,188 @@
+---
+import Toast from '../Toast.astro';
+import { brand, urls, contact, analytics, seo as seoConfig } from '../../config/site.config';
+
+export interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+  ogType?: string;
+}
+
+const { title, description, ogImage = urls.ogImage, ogType = 'website' } = Astro.props;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const ogImageURL = new URL(ogImage, Astro.site).href;
+
+const schemaOrg = {
+  "@context": "https://schema.org",
+  "@type": seoConfig.schemaType,
+  "name": brand.name,
+  "description": brand.description,
+  "url": urls.site,
+  ...(contact.phone && { "telephone": contact.phone }),
+  ...(contact.email && { "email": contact.email }),
+  "image": `${urls.site}${urls.ogImage}`,
+  ...(contact.address.street && {
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": contact.address.street,
+      "addressLocality": contact.address.city,
+      "addressRegion": contact.address.region,
+      "postalCode": contact.address.postalCode,
+      "addressCountry": contact.address.country,
+    },
+  }),
+  "serviceType": seoConfig.serviceTypes,
+  "priceRange": "$$"
+};
+---
+
+<!DOCTYPE html>
+<html lang={brand.language}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href={urls.favicon} />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Preconnect for Google Fonts (performance) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
+
+    <!-- Klaro Consent Manager -->
+    <link rel="stylesheet" href="https://cdn.kiprotect.com/klaro/latest/klaro.css" />
+    <link rel="stylesheet" href="/styles/klaro-custom.css" />
+    <script type="text/javascript" src="/klaro-config.js"></script>
+    <script defer type="text/javascript" src="https://cdn.kiprotect.com/klaro/latest/klaro.js"></script>
+
+    {analytics.ga4Id && (
+      <script
+        type="text/plain"
+        data-type="application/javascript"
+        data-name="google-analytics"
+        async
+        data-src={`https://www.googletagmanager.com/gtag/js?id=${analytics.ga4Id}`}>
+      </script>
+    )}
+    {analytics.ga4Id && (
+      <script
+        type="text/plain"
+        data-type="application/javascript"
+        data-name="google-analytics"
+        set:html={`
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', '${analytics.ga4Id}');
+        `}>
+      </script>
+    )}
+
+    {analytics.posthogKey && (
+      <script is:inline define:vars={{ posthogKey: analytics.posthogKey, posthogHost: analytics.posthogHost }}>
+        !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group identify setPersonProperties setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags resetGroups onFeatureFlags addFeatureFlagsHandler onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+        posthog.init(posthogKey, {
+          api_host: posthogHost,
+        })
+
+        // PostHog Helper Functions
+        window.trackCTA = function(ctaType, section, extraProps) {
+          if (window.posthog) {
+            window.posthog.capture('cta_clicked', {
+              cta_type: ctaType,
+              section: section,
+              page: window.location.pathname,
+              ...extraProps
+            });
+          }
+        };
+
+        window.trackForm = function(formType, success, section, extraProps) {
+          if (window.posthog) {
+            window.posthog.capture('form_submitted', {
+              form_type: formType,
+              success: success,
+              section: section,
+              page: window.location.pathname,
+              ...extraProps
+            });
+          }
+        };
+
+        window.trackNewsletter = function(source, extraProps) {
+          if (window.posthog) {
+            window.posthog.capture('newsletter_subscribed', {
+              source: source,
+              page: window.location.pathname,
+              ...extraProps
+            });
+          }
+        };
+      </script>
+    )}
+
+    {!analytics.posthogKey && (
+      <script is:inline>
+        // Stub tracking functions when PostHog is not configured
+        window.trackCTA = function() {};
+        window.trackForm = function() {};
+        window.trackNewsletter = function() {};
+      </script>
+    )}
+
+    <!-- SEO -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL.href} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonicalURL.href} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageURL} />
+    <meta property="og:site_name" content={brand.name} />
+    <meta property="og:locale" content={brand.locale} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={canonicalURL.href} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL} />
+
+    <!-- Schema.org -->
+    <script type="application/ld+json" set:html={JSON.stringify(schemaOrg)} />
+    <slot name="schema" />
+  </head>
+  <body class="bg-white text-neutral-900">
+    <Toast />
+    <slot />
+
+    <!-- Scroll Animations Script -->
+    <script>
+      // Intersection Observer for scroll animations
+      const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.1
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, observerOptions);
+
+      // Observe all elements with animate-on-scroll class
+      document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+          observer.observe(el);
+        });
+      });
+    </script>
+  </body>
+</html>

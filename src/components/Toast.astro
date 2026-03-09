@@ -1,0 +1,59 @@
+<!-- Toast de notificação (usado para redirect 404 → home) -->
+<div id="toast-container" class="fixed bottom-6 right-6 z-50 hidden">
+  <div id="toast" class="flex items-center gap-3 bg-primary-800 text-white px-5 py-4 rounded-lg shadow-lg border-l-4 border-accent-500 max-w-sm transform translate-x-full transition-transform duration-300 ease-out">
+    <svg class="w-5 h-5 flex-shrink-0 text-accent-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+    </svg>
+    <p class="text-sm leading-snug">Página não encontrada. Você foi redirecionado para a página inicial.</p>
+    <button id="toast-close" class="flex-shrink-0 text-neutral-300 hover:text-white transition-colors" aria-label="Fechar notificação">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  function initToast(): void {
+    const params = new URLSearchParams(window.location.search);
+    if (!params.has('notfound')) return;
+
+    // Capturar URL que gerou 404 e disparar evento PostHog
+    const requestedUrl = params.get('from') || 'desconhecido';
+    if ((window as any).posthog) {
+      (window as any).posthog.capture('page_not_found', {
+        requested_url: '/' + requestedUrl,
+        referrer: document.referrer,
+        section: 'redirect_404',
+        page: window.location.pathname
+      });
+    }
+
+    window.history.replaceState({}, '', window.location.pathname);
+
+    const container = document.getElementById('toast-container') as HTMLElement | null;
+    const toast = document.getElementById('toast') as HTMLElement | null;
+    const closeBtn = document.getElementById('toast-close') as HTMLElement | null;
+    if (!container || !toast || !closeBtn) return;
+
+    const toastEl = toast;
+    const containerEl = container;
+
+    containerEl.classList.remove('hidden');
+    requestAnimationFrame(() => {
+      toastEl.classList.remove('translate-x-full');
+      toastEl.classList.add('translate-x-0');
+    });
+
+    function dismiss(): void {
+      toastEl.classList.remove('translate-x-0');
+      toastEl.classList.add('translate-x-full');
+      setTimeout(() => containerEl.classList.add('hidden'), 300);
+    }
+
+    closeBtn.addEventListener('click', dismiss);
+    setTimeout(dismiss, 5000);
+  }
+
+  document.addEventListener('DOMContentLoaded', initToast);
+</script>

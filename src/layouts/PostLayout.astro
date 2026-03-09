@@ -1,0 +1,266 @@
+---
+import BaseLayout from '../components/layout/BaseLayout.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import ShareButtons from '../components/ShareButtons.astro';
+import AISummaryButtons from '../components/AISummaryButtons.astro';
+import CTABanner from '../components/CTABanner.astro';
+import AuthorBio from '../components/AuthorBio.astro';
+import RelatedPosts from '../components/RelatedPosts.astro';
+import PillarBanner from '../components/PillarBanner.astro';
+import ArticleSchema from '../components/schema/ArticleSchema.astro';
+import FAQSchema from '../components/schema/FAQSchema.astro';
+import BreadcrumbSchema from '../components/schema/BreadcrumbSchema.astro';
+import { getPillarById } from '../data/pillars';
+import { brand, urls } from '../config/site.config';
+import type { CollectionEntry } from 'astro:content';
+
+export interface Props {
+  title: string;
+  description: string;
+  pubDate: Date;
+  updatedDate?: Date;
+  category: {
+    name: string;
+  };
+  image?: {
+    url: string;
+    alt: string;
+  };
+  readTime?: string;
+  slug: string;
+  body: string;
+  allPosts: CollectionEntry<'blog'>[];
+  pillar?: string;
+}
+
+const { title, description, pubDate, updatedDate, category, image, readTime, slug, body, allPosts, pillar } = Astro.props;
+const pillarData = pillar ? getPillarById(pillar) : undefined;
+
+const currentUrl = `${urls.site}/blog/${slug}`;
+
+const formattedDate = pubDate.toLocaleDateString('en-US', {
+  day: '2-digit',
+  month: 'long',
+  year: 'numeric',
+});
+
+const formattedUpdatedDate = updatedDate?.toLocaleDateString('en-US', {
+  day: '2-digit',
+  month: 'long',
+  year: 'numeric',
+});
+---
+
+<BaseLayout title={`${title} | ${brand.name}`} description={description} ogImage={image?.url} ogType="article">
+  <Fragment slot="schema">
+    <ArticleSchema
+      title={title}
+      description={description}
+      pubDate={pubDate}
+      updatedDate={updatedDate}
+      image={image}
+      slug={slug}
+    />
+    <FAQSchema body={body} />
+    <BreadcrumbSchema items={[
+      { name: 'Home', url: '/' },
+      { name: 'Blog', url: '/blog' },
+      ...(pillarData ? [{ name: pillarData.name, url: `/blog/${pillarData.slug}` }] : []),
+      { name: title, url: `/blog/${slug}` },
+    ]} />
+  </Fragment>
+  <Header variant="light" />
+
+  <main class="pt-24">
+    <!-- Post Hero -->
+    <article class="max-w-4xl mx-auto px-4 py-12">
+      <!-- Breadcrumb -->
+      <nav class="mb-8 animate-on-scroll">
+        <ol class="flex items-center gap-2 text-sm text-neutral-500">
+          <li>
+            <a href="/" class="hover:text-primary-600 transition-colors">Home</a>
+          </li>
+          <li>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+          </li>
+          <li>
+            <a href="/blog" class="hover:text-primary-600 transition-colors">Blog</a>
+          </li>
+          {pillarData && (
+            <>
+              <li>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </li>
+              <li>
+                <a href={`/blog/${pillarData.slug}/`} class="hover:text-primary-600 transition-colors">{pillarData.name}</a>
+              </li>
+            </>
+          )}
+          <li>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+          </li>
+          <li class="text-neutral-700 font-medium truncate max-w-[200px]">{title}</li>
+        </ol>
+      </nav>
+
+      <!-- Pillar Banner -->
+      {pillar && <PillarBanner pillarId={pillar} />}
+
+      <!-- Post Header -->
+      <header class="mb-12 animate-on-scroll">
+        <!-- Category -->
+        <div class="mb-4">
+          <span class="inline-block px-4 py-1.5 bg-accent-500 text-primary-900 text-sm font-semibold rounded-full">
+            {category.name}
+          </span>
+        </div>
+
+        <!-- Title -->
+        <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold text-neutral-900 leading-tight mb-6">
+          {title}
+        </h1>
+
+        <!-- Description -->
+        <p class="text-xl text-neutral-600 leading-relaxed mb-8">
+          {description}
+        </p>
+
+        <!-- Meta info -->
+        <div class="flex flex-wrap items-center gap-4 text-sm text-neutral-500">
+          <div class="flex items-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            <time datetime={pubDate.toISOString()}>{formattedDate}</time>
+          </div>
+
+          {readTime && (
+            <div class="flex items-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>{readTime} read</span>
+            </div>
+          )}
+
+          {formattedUpdatedDate && (
+            <div class="flex items-center gap-2 text-primary-600">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              <span>Updated on {formattedUpdatedDate}</span>
+            </div>
+          )}
+        </div>
+      </header>
+
+      <!-- Featured image -->
+      {image && (
+        <div class="mb-6 rounded-2xl overflow-hidden shadow-xl animate-on-scroll">
+          <img
+            src={image.url}
+            alt={image.alt}
+            class="w-full h-auto object-cover"
+            loading="eager"
+          />
+        </div>
+      )}
+
+      <!-- Summarize with AI -->
+      <AISummaryButtons url={currentUrl} title={title} />
+
+      <!-- Table of Contents - Dynamically generated via JavaScript -->
+      <TableOfContents />
+
+      <!-- Post Content -->
+      <div class="prose prose-lg prose-neutral max-w-none animate-on-scroll
+        prose-headings:font-bold prose-headings:text-neutral-900
+        prose-h2:text-2xl prose-h2:mt-12 prose-h2:mb-6
+        prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-4
+        prose-p:text-neutral-700 prose-p:leading-relaxed
+        prose-a:text-primary-600 prose-a:font-medium prose-a:no-underline hover:prose-a:underline
+        prose-strong:text-neutral-900
+        prose-ul:my-6 prose-li:text-neutral-700
+        prose-img:rounded-xl prose-img:shadow-lg
+        prose-blockquote:border-l-primary-500 prose-blockquote:bg-primary-50/50 prose-blockquote:py-4 prose-blockquote:px-6 prose-blockquote:rounded-r-xl
+        prose-code:bg-neutral-100 prose-code:px-2 prose-code:py-1 prose-code:rounded prose-code:text-primary-700
+        prose-pre:bg-neutral-900 prose-pre:rounded-xl
+      ">
+        <slot />
+      </div>
+
+      <!-- Share -->
+      <div class="mt-12 pt-8 border-t border-neutral-200">
+        <ShareButtons url={currentUrl} title={title} />
+      </div>
+
+      <!-- CTA Banner -->
+      <div class="mt-10">
+        <CTABanner />
+      </div>
+
+      <!-- About the Author -->
+      <div class="mt-10">
+        <AuthorBio />
+      </div>
+
+      <!-- Related Posts -->
+      <div class="mt-12">
+        <RelatedPosts
+          currentSlug={slug}
+          currentCategory={category.name}
+          allPosts={allPosts}
+          pillar={pillar}
+        />
+      </div>
+
+      <!-- Back to blog -->
+      <div class="mt-12 text-center animate-on-scroll">
+        <a
+          href="/blog"
+          class="inline-flex items-center gap-2 text-primary-600 font-medium hover:text-primary-700 transition-colors group"
+        >
+          <svg class="w-5 h-5 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+          </svg>
+          Back to Blog
+        </a>
+      </div>
+    </article>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style is:global>
+  /* Additional styles for post content */
+  .prose img {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .prose table {
+    @apply w-full border-collapse my-8;
+  }
+
+  .prose th,
+  .prose td {
+    @apply border border-neutral-200 px-4 py-3 text-left;
+  }
+
+  .prose th {
+    @apply bg-neutral-50 font-semibold text-neutral-900;
+  }
+
+  .prose tr:nth-child(even) td {
+    @apply bg-neutral-50/50;
+  }
+</style>
